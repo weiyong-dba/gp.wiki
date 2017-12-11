@@ -1,6 +1,6 @@
 1. 查看segment是否有切换（没有记录则没有切换）
 SELECT * from gp_segment_configuration where status='d' or mode <> 's';
- 2.  查看表的分布是否均匀
+2.  查看表的分布是否均匀
 select gp_segment_id,count(*) from table_name  group by 1;
 3. 统计各个数据库大小
 select datname,pg_size_pretty(pg_database_size(datname)) from pg_database;
