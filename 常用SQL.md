@@ -30,3 +30,10 @@ psql -h 1.1.1.1  -U user_name -d db_name -W -c "copy tb1 from stdin with delimit
 psql -d db_name -c "select * from tb1" -o tb1.txt -t -A -F $'\t'
 16. 生成授权语句
 SELECT 'grant select on '||relname||' to user_name;' from pg_class a,pg_namespace b where relname not like '%prt%' and relkind ='r' and has_table_privilege('user_name',a.oid,'select')='f' and a.relnamespace=b.oid and nspname not in ('pg_catalog','information_schema','gp_toolkit') and nspname not like ‘%pg_temp%';
+17. 查看节点启动的命令
+gpstart -v
+18. 单独启动segment
+$GPHOME/bin/pg_ctl -D /gp/primary/gpseg2 -l /gp/primary/gpseg2/pg_log/startup.log -w -t 600 -o " -p 40002 --gp_dbid=4 --gp_num_contents_in_cluster=12 --silent-mode=true -i -M quiescent --gp_contentid=2 " start 2>&1
+$GPHOME/bin/gp_primarymirror -h localhost -p 40002 -i /gp/primary/gpseg2/gp_pmtransition_args
+停止
+$GPHOME/bin/pg_ctl stop -D /gp/primary/gpseg2
