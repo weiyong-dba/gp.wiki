@@ -12,6 +12,6 @@ set allow_system_table_mods='dml';
 
 gp_segment_configuration可以维护segment的状态，修改主机名等。
 
-4. 推出维护模式
+4. 退出维护模式
 
 $ gpstop -m
